@@ -9,6 +9,8 @@ Darwin)
   ;;
 esac
 
+export GUILD_GATEWAY_URL=https://ai.guildeducation.com
+
 # --- Cache helper ---
 # Caches eval output; invalidates when the binary is updated.
 # Force refresh: rm ~/.cache/zsh/*.zsh
