@@ -67,3 +67,4 @@
 - `~/Documents/personal_projects/dev-env` is the dotfiles repo, managed with GNU stow.
 
 @CLAUDE.local.md
+@~/.claude/CLAUDE.work.md
