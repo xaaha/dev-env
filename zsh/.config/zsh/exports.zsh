@@ -50,7 +50,9 @@ _defer_init() {
   # tmux leaks stale mise session vars into new panes; hook-env then thinks the
   # session is already active and skips emitting shell_alias. Force a fresh one.
   unset __MISE_SESSION __MISE_DIFF __MISE_ORIG_PATH __MISE_ZSH_PRECMD_RUN
-  _cache_eval mise "mise activate zsh" && source "$_zsh_cache_dir/mise.zsh" 2>/dev/null
+  # Inherited mise dirs stay put on re-activate, leaving shims ahead of tool dirs and every node call slow.
+  path=(${path:#$HOME/.local/share/mise/(shims|installs/*)})
+  _cache_eval mise "mise activate zsh | sed -E '/^export (__MISE_ORIG_PATH|PATH)=/d'" && source "$_zsh_cache_dir/mise.zsh" 2>/dev/null
 
   # starship prompt
   _cache_eval starship "starship init zsh" && source "$_zsh_cache_dir/starship.zsh" 2>/dev/null
