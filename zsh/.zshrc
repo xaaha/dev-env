@@ -1,6 +1,7 @@
 # source local files (always needed for PATH/env)
 source "$HOME/.config/zsh/exports.zsh"
 [[ -f "$HOME/.config/zsh/secrets.zsh" ]] && source "$HOME/.config/zsh/secrets.zsh"
+[[ -f "$HOME/.config/zsh-work/work.zsh" ]] && source "$HOME/.config/zsh-work/work.zsh"
 
 # non-interactive shells (fzf subshells, scripts) stop here
 [[ ! -o interactive ]] && return
