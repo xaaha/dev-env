@@ -101,3 +101,7 @@ claude/.claude/skills/synced/
 
 !herdr/
 !herdr/**
+
+!rex/
+!rex/.config/
+!rex/.config/**
