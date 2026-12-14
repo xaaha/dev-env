@@ -22,7 +22,7 @@ Checklists come from Shawn's and Liz's skills: https://github.com/GuildEducation
 
 ## 2. Size the review
 
-The main thread runs the whole checklist. Spawn an agent only for a lookup that is wide and independent. When no row below matches, spawn nothing.
+The main thread runs the whole checklist. On Opus, spawn nothing: run the lookups below yourself from the shell. On other models, spawn an agent only for a lookup that is wide and independent. When no row below matches, spawn nothing.
 
 | Signal in the diff | Spawn |
 |---|---|

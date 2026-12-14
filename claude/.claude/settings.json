@@ -151,7 +151,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "kapi",
+            "command": "kapi 2>/dev/null | awk '/^pages/{next} !/: agent 0 unread/'",
             "timeout": 10
           }
         ]
@@ -202,5 +202,30 @@
         ]
       }
     ]
+  },
+  "skillOverrides": {
+    "ai-help": "off",
+    "catalog-questions": "off",
+    "daily-standup": "off",
+    "data-requirements-writer": "off",
+    "focus-time": "off",
+    "get-todos": "off",
+    "guild-fiscal-year": "off",
+    "meeting-prep": "off",
+    "performance-feedback-writer": "off",
+    "weekly-recap": "off",
+    "built-in-browser": "off",
+    "chrome-browser": "off",
+    "computer-use": "off",
+    "deep-research": "off",
+    "docs": "off",
+    "docx": "off",
+    "google-workspace": "off",
+    "import-memory": "off",
+    "morning": "off",
+    "pdf": "off",
+    "pptx": "off",
+    "skill-creator": "off",
+    "xlsx": "off"
   }
 }

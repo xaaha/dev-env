@@ -68,9 +68,9 @@ Run the `pr-review` skill in one fresh-context agent. Never fork the implementat
 
 The review must cover correctness and security, decision conformance against every acceptance criterion and D-ID, and test effectiveness. `NO_FINDINGS` is valid with reviewed head, coverage, checks actually run, and limitations.
 
-Verify each finding yourself and record it accepted, rejected, or unresolved with evidence. Fix accepted causes through gate 2; a changed decision returns to gate 1. After corrections or a base change, a fresh `pr-review` agent covers the changed behavior and its interaction with the full PR, on the updated packet, not previous verdicts.
+Verify each finding yourself and record it accepted, rejected, or unresolved with evidence. Fix accepted causes through gate 2; a changed decision returns to gate 1. After corrections or a base change, a fresh `pr-review` agent covers the changed behavior and its interaction with the full PR, on the updated packet, not previous verdicts. On Opus, skip that rerun when the corrections are mechanical and do not change behavior; verify them yourself instead.
 
-Gate: a fresh `pr-review` covers the current head; findings fixed or rejected with evidence.
+Gate: a fresh `pr-review` covers the last behavior change at the current head; findings fixed or rejected with evidence.
 
 ## 4. Bot sweep
 
@@ -98,7 +98,7 @@ Per class:
 3. Add regression coverage that fails on the class, not only on the line the bot quoted.
 4. State whether instances exist outside the diff. Fixing those is new scope and returns to gate 1.
 
-Then rerun `pr-review` in a fresh agent on the corrections, push verified commits, rewrite the body through `pr-description` if the changes moved it, and recollect feedback at the new head.
+Then rerun `pr-review` in a fresh agent on the corrections (on Opus, only if they change behavior), push verified commits, rewrite the body through `pr-description` if the changes moved it, and recollect feedback at the new head.
 
 Bounded waiting: use the gate 3 deadline, never reset after a push. Poll at most once a minute within this execution, honoring rate limits. Collect at least once now and again at handoff even if the deadline passed. Never promise background monitoring. Verify expected checks completed for the current head; skipped, cancelled, missing, failed, or pending is not a pass, and a silent bot needs explicit completion evidence.
 

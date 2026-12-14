@@ -37,11 +37,7 @@
 - Text search: `rg`. Never `grep -r` or bare `grep` on a tree.
 - Structural search and rewrite: `ast-grep` (also `sg`). Prefer it over regex when syntax matters.
 - File find: `fd`.
-- File reads and edits: `Read`, `Edit`, `Write`. Not `cat`, `sed`, or `echo >`. Reserve `sed` and `awk` for logs and plain text.
 - Batch independent tool calls into one message.
-- Fork a subagent for non-trivial work so the main thread keeps its context. Skip it for quick lookups and one-line edits.
-- `Explore` subagent for broad codebase questions. It reads excerpts, so not for code review or whole-file analysis.
-- `TaskCreate` for multi-step work. Mark each step done as it finishes.
 
 ## Code
 
