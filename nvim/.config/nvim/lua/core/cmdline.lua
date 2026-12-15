@@ -1,5 +1,6 @@
 -- Experimental UI2: floating cmdline and messages
 vim.o.cmdheight = 1
+vim.opt.messagesopt:append("timeout:2000")
 
 local ui2 = require("vim._core.ui2")
 
@@ -32,7 +33,6 @@ ui2.enable({
     },
     msg = {
       height = 0.3,
-      timeout = 2000,
     },
     pager = {
       height = 0.5,
