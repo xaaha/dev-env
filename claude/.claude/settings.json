@@ -114,7 +114,7 @@
     ]
   },
   "enabledPlugins": {
-    "typescript-lsp@claude-plugins-official": true,
+    "typescript-lsp@local": true,
     "gopls-lsp@claude-plugins-official": true,
     "lua-lsp@claude-plugins-official": true,
     "ruby-lsp@claude-plugins-official": true
@@ -124,6 +124,12 @@
       "source": {
         "source": "github",
         "repo": "ast-grep/agent-skill"
+      }
+    },
+    "local": {
+      "source": {
+        "source": "directory",
+        "path": "~/.claude/local-plugins"
       }
     }
   },
@@ -141,7 +147,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "bash '/Users/pratikthapa/.claude/hooks/herdr-agent-state.sh' session",
+            "command": "bash \"$HOME/.claude/hooks/herdr-agent-state.sh\" session",
             "timeout": 10
           }
         ]

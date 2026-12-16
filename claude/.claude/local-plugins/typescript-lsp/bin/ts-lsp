@@ -1,0 +1,15 @@
+#!/bin/sh
+dir=$PWD
+while :; do
+  pkg="$dir/node_modules/typescript/package.json"
+  if [ -f "$pkg" ]; then
+    major=$(sed -n 's/^ *"version": *"\([0-9]*\)\..*/\1/p' "$pkg" | head -n 1)
+    if [ "${major:-0}" -lt 7 ]; then
+      exec typescript-language-server --stdio
+    fi
+    exec "$dir/node_modules/.bin/tsc" --lsp --stdio
+  fi
+  [ "$dir" = / ] && break
+  dir=$(dirname "$dir")
+done
+exec tsc --lsp --stdio

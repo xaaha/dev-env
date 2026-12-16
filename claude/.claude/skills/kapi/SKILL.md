@@ -3,7 +3,7 @@ name: kapi
 description: Share a durable HTML page with the user where both of you can edit, annotate, send messages, and review visual work through the kapi CLI. Use when the user mentions kapi or when a long plan, report, comparison, diagram, or implementation review is easier to understand on one shared page than in chat.
 license: MIT
 metadata:
-  author: Pratik Thapa (xaaha)
+  author: xaaha
   argument-hint: <page to work on>
 ---
 

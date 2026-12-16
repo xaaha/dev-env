@@ -1,0 +1,5 @@
+{
+  "name": "typescript-lsp",
+  "description": "TypeScript LSP that uses tsserver for TypeScript < 7 and native tsc --lsp for 7+",
+  "version": "1.0.0"
+}
